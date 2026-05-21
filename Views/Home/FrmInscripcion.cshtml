@@ -1,0 +1,197 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Proceso de Inscripción - UADY</title>
+</head>
+
+<body>
+    <div style="background-image:url('/Imágenes/brandon-griggs-780c12N-vJs-unsplash.jpg'); width: 100%; height: 325%; background-repeat: no-repeat; background-size: cover;">
+        <div class="container">
+            <nav id="navbar" class="navbar navbar-expand-lg" style="background-color: #C79316;">
+                <div class="container-fluid">
+                    <img src="~/Imágenes/logo_firma_18_02_15.jpg" width="100" height="50">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link active" @Html.ActionLink("Nosotros", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" @Html.ActionLink("Servicios", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" @Html.ActionLink("Carreras", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" @Html.ActionLink("Movilidad", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#scrollspyHeading5">Contacto</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" @Html.ActionLink("Maestros", "FrmMaestros", "Home", new { area = "" }, new { @class = "nav-link" })</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <form action="~/Home/DatosInscripcion" method="post" style="background-color:white" onsubmit="return validate()">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h2>Datos de Inscripción</h2>
+                        <h3>Por favor, Ingrese sus datos</h3>
+                        <label><b>Primer Nombre:</b></label><br /><input type="text" name="primer_nombre" id="primer_nombre" value="" class="form-control" required />
+                        <label><b>Segundo Nombre:</b></label><br /><input type="text" name="segundo_nombre" id="segundo_nombre" value="" class="form-control" required />
+                        <label><b>Apellido Paterno:</b></label><br /><input type="text" name="apellido_paterno" id="apellido_paterno" value="" class="form-control" required />
+                        <label><b>Apellido Materno:</b></label><br /><input type="text" name="apellido_materno" id="apellido_materno" value="" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Nacionalidad</h5>
+                        <select class="form-select" id="nacionalidad" name="nacionalidad" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Estadounidense">Estados Unidos</option>
+                            <option value="Mexicana">México</option>
+                            <option value="Canadiense">Canada</option>
+                        </select>
+                        <h5>Estado civil</h5>
+                        <select class="form-select" id="estado_civil" name="estado_civil" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Soltero">Soltero</option>
+                            <option value="Casado">Casado</option>
+                            <option value="Unión Libre">Unión Libre</option>
+                            <option value="Divorciado">Divorciado</option>
+                        </select>
+                        <h5>Ocupación</h5>
+                        <select class="form-select" id="ocupacion" name="ocupacion" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Estudiante">Estudiante</option>
+                            <option value="Cociner">Cocinero</option>
+                            <option value="Abogado">Abogado</option>
+                            <option value="Doctor">Doctor</option>
+                            <option value="Bombero">Bombero</option>
+                            <option value="Policía">Policía</option>
+                            <option value="Ninguno">Ninguno</option>
+                        </select>
+                        <h5>¿Tienes alergias?</h5>
+                        <select class="form-select" id="alergias" name="alergias" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Si">Si</option>
+                            <option value="No">No</option>
+                        </select>
+
+                        <h5>¿Tienes algun padecimiento?</h5>
+                        <select class="form-select" id="padecimiento" name="padecimiento" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Si">Si</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Domicilio</h5>
+                        <label><b>Calle:</b></label><br /><input type="number" name="calle" id="calle" value="" class="form-control" required />
+                        <label><b>Número Exterior (O interior):</b></label><br /><input type="number" name="numero_exterior" id="numero_exterior" value="" class="form-control" required />
+                        <label><b>Cruzamientos:</b></label><br /><input type="number" name="cruzamientos" id="cruzamientos" value="" class="form-control" required />
+                        <label><b>Colonia o Fraccionamiento:</b></label><br /><input type="text" name="colonia" id="colonia" value="" class="form-control" required />
+                        <label><b>Entidad:</b></label><br /><input type="text" name="entidad" id="entidad" value="" class="form-control" required />
+                        <label><b>Número telefónico:</b></label><br /><input type="number" name="numero_telefonico" id="numero_telefonico" value="" class="form-control" maxlength="10" required />
+
+                        <p><label for="comment">Comentarios:</label></p>
+                        <textarea id="comentario" name="comentario" rows="4" cols="50" maxlength="150"></textarea>
+
+                        <button type="submit" style="background-color:blue" position="right" name="enviar" value="enviar" size="60px" class="btn btn-primary">Enviar</button>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+       </div>
+
+
+
+
+
+
+
+    <footer class="py-5 text-white" style="background-color: #002E5F;">
+
+
+        <div class="row">
+            <div class="col mb-3">
+                <a href="/" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none">
+                    <img src="~/Imágenes/305655295_458827989594319_3368137443480872466_n.png" width="100" height="100" alt="">
+                </a>
+                <div class="me-5">
+                    <p class="text-body-secondary text-white">SÍguenos en</p>
+                </div>
+                <div>
+                    <a href="" class="text-white me-4">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="" class="text-white me-4">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="" class="text-white me-4">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="" class="text-white me-4">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 mb-3">
+                <h5>Servicios UADY</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Sistemas de Atención a Usuarios (Tecnologías de Información)</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Sistemas de Atención a Usuarios (Servicios Generales)</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Servicios de Control Escolar</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">UADY 100% Libre de Humo de Tabaco</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Aviso de Privacidad para los Alumnos</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-2 mb-3">
+                <h5>Otros Servicios</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Protocolo de Violencia de Género</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Aviso Integral de Privacidad - Cámaras de Vigilancia</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Transparencia</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Bibliotecas</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary text-white">Mapa del sitio</a></li>
+                </ul>
+            </div>
+            <div id="scrollspyHeading5" class="col-md-5 offset-md-1 mb-3">
+                <form>
+                    <div class="mb-3">
+                        <label for="exampleInputEmail1" class="form-label">Nombres</label>
+                        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Apellidos</label>
+                        <input type="password" class="form-control" id="exampleInputPassword1">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Correo</label>
+                        <input type="password" class="form-control" id="exampleInputPassword1">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="background-color: #C79316;">Enviar</button>
+                </form>
+                <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top text-white">
+                    <p>© Facultad de Contaduría y Administración.</p>
+                    <p>© Todos los Derechos Reservados, UADY 2024</p>
+                    <ul class="list-unstyled d-flex">
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
